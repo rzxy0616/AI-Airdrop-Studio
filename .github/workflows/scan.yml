@@ -1,5 +1,9 @@
 name: Airdrop directory safety scan
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/report.json"
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
