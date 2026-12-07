@@ -1,8 +1,33 @@
 {
-  "generated_at": null,
-  "scanned_sources": 0,
+  "generated_at": "2026-12-07T03:20:43.361181+00:00",
+  "scanned_sources": 4,
   "blocked": 0,
-  "manual_review": 0,
-  "results": [],
-  "note": "Initial report; run the scheduled scan to refresh."
+  "manual_review": 4,
+  "results": [
+    {
+      "id": "galxe-hub",
+      "decision": "manual_review",
+      "reasons": [],
+      "disclaimer": "Automated checks are not proof of legitimacy; independently verify the official domain."
+    },
+    {
+      "id": "layer3-hub",
+      "decision": "manual_review",
+      "reasons": [],
+      "disclaimer": "Automated checks are not proof of legitimacy; independently verify the official domain."
+    },
+    {
+      "id": "zealy-hub",
+      "decision": "manual_review",
+      "reasons": [],
+      "disclaimer": "Automated checks are not proof of legitimacy; independently verify the official domain."
+    },
+    {
+      "id": "gitcoin-hub",
+      "decision": "manual_review",
+      "reasons": [],
+      "disclaimer": "Automated checks are not proof of legitimacy; independently verify the official domain."
+    }
+  ],
+  "note": "Directory validation only; it does not verify campaign activity, reward eligibility, or wallet receipts."
 }
