@@ -1,0 +1,8 @@
+{
+  "opportunities": [
+    {"id":"galxe-hub","name":"Galxe activity hub (review each campaign)","url":"https://app.galxe.com/","status":"needs_review","cost":"unknown","notes":"Platform entry point only; individual campaigns may be expired, paid, or region-restricted."},
+    {"id":"layer3-hub","name":"Layer3 activity hub (review each campaign)","url":"https://layer3.xyz/","status":"needs_review","cost":"unknown","notes":"Check network fees, region restrictions, and reward conditions for each activity."},
+    {"id":"zealy-hub","name":"Zealy community tasks (review each campaign)","url":"https://zealy.io/","status":"needs_review","cost":"unknown","notes":"Points or raffle entries are not guaranteed USDT."},
+    {"id":"gitcoin-hub","name":"Gitcoin ecosystem hub (review each campaign)","url":"https://www.gitcoin.co/","status":"needs_review","cost":"unknown","notes":"Exclude donations and paid actions from the zero-capital workflow."}
+  ]
+}
