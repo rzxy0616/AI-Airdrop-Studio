@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTC Puzzle Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151f33;--line:#2b3852;--muted:#9aabc4;--cyan:#5bd4e5;--green:#69d6a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#1b3154,transparent 35%),var(--bg);color:#edf4ff;font:15px system-ui,-apple-system,sans-serif}
+main{max-width:1050px;margin:auto;padding:24px 16px 50px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:26px}.muted,.hint{color:var(--muted)}.tag{border:1px solid #31536a;color:var(--cyan);border-radius:30px;padding:6px 11px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.card{background:linear-gradient(145deg,#17233a,#111a2c);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.k{font-size:12px;color:var(--muted)}.v{font-size:24px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}.hint{font-size:12px;margin-top:6px}
+h2{font-size:17px;margin:0 0 12px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}button{border:0;border-radius:9px;background:#56c7d9;color:#06151b;font-weight:700;padding:11px 15px}button.alt{background:#283750;color:#edf4ff}button:disabled{opacity:.45}
+.bar{height:8px;background:#293750;border-radius:20px;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#55cfe2,#69d6a3)}.notice{background:#292319;border-left:3px solid #e5b65e;padding:12px;border-radius:8px;color:#e9d9b7;line-height:1.6;font-size:13px}
+a{color:var(--cyan)}.log{white-space:pre-wrap;max-height:170px;overflow:auto;background:#080d18;border:1px solid var(--line);border-radius:9px;padding:12px;color:#a9c9d8;font:12px ui-monospace,monospace}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}footer{font-size:12px;color:var(--muted);line-height:1.7;margin-top:22px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v{font-size:21px}}
+</style></head><body><main>
+<div class="head"><div><h1>BTC Puzzle Lab</h1><div class="muted">公开谜题状态监控 · 设备检测 · 合成算力基准</div></div><span class="tag">阶段 1 · 监控原型</span></div>
+<div class="grid">
+<div class="card"><div class="k">页面状态</div><div class="v" id="status">在线</div><div class="hint">GitHub Pages 静态页面</div></div>
+<div class="card"><div class="k">GPU / WebGPU</div><div class="v" id="gpu">检测中</div><div class="hint" id="gpuInfo">检测浏览器能力</div></div>
+<div class="card"><div class="k">合成测试吞吐</div><div class="v" id="rate">—</div><div class="hint">GOp/s，仅为合成运算</div></div>
+<div class="card"><div class="k">运行时长</div><div class="v" id="elapsed">00:00</div><div class="hint">本次浏览器会话</div></div></div>
+<section class="card"><h2>设备与基准测试</h2><p class="hint">测试使用固定规模的合成整数运算，检查 WebGPU 执行能力。不会生成、枚举、验证或保存钱包私钥。</p>
+<div class="row"><button id="run">开始基准测试</button><button class="alt" id="stop" disabled>停止</button><button class="alt" id="refresh">重新检测</button></div><div class="bar"><i id="progress"></i></div><p class="hint" id="progressText">等待开始</p></section>
+<section class="card"><h2>公开谜题数据源</h2><div class="notice">此版本尚未接入经过验证的官方 API，因此不会伪造谜题数量、余额或解决状态。请点击官方页面核对实时信息。</div><p><a href="https://privatekeys.pw/puzzles" target="_blank" rel="noopener">打开 privatekeys.pw/puzzles ↗</a></p>
+<table><tr><th>数据项</th><th>状态</th><th>备注</th></tr><tr><td>谜题列表</td><td>待接入</td><td>需确认稳定、允许访问的数据接口</td></tr><tr><td>余额及解决状态</td><td>待核验</td><td>以官方挑战信息和链上数据为准</td></tr><tr><td>云端 GPU 心跳</td><td>未配置</td><td>后续选择免费运行环境后接入</td></tr></table></section>
+<section class="card"><h2>运行日志</h2><div class="log" id="log">[系统] BTC Puzzle Lab 已加载。\n[安全] 当前版本不含真实钱包私钥搜索功能。\n[提示] iPhone 浏览器可能不支持 WebGPU；可在兼容的桌面浏览器进行合成基准测试。</div></section>
+<footer>本页面是静态监控原型，不代表云端 GPU 已启动。GitHub Pages 只托管网页，不提供 GPU 算力。免费云 GPU 需另行核对配额、休眠规则和服务条款。合成基准成绩不能推导出破解某个谜题的可行性或收益。</footer>
+</main><script>
+const $=x=>document.getElementById(x);let dev=null,stop=false;
+function log(s){$('log').textContent+='\n['+new Date().toLocaleTimeString()+'] '+s}
+async function detect(){if(!navigator.gpu){$('gpu').textContent='不可用';$('gpuInfo').textContent='当前浏览器未开放 WebGPU';dev=null;return}try{const a=await navigator.gpu.requestAdapter();if(!a)throw Error('没有可用 GPU adapter');dev=await a.requestDevice();$('gpu').textContent='可用';$('gpuInfo').textContent='已取得 WebGPU 设备';log('WebGPU 检测成功')}catch(e){dev=null;$('gpu').textContent='不可用';$('gpuInfo').textContent=e.message;log('检测失败：'+e.message)}}
+$('refresh').onclick=detect;$('stop').onclick=()=>{stop=true;$('stop').disabled=true;log('收到停止请求')};
+$('run').onclick=async()=>{if(!dev){log('未检测到可用 WebGPU，无法开始');return}stop=false;$('run').disabled=true;$('stop').disabled=false;let rounds=0;const shader='@group(0) @binding(0) var<storage,read_write> d:array<u32>; @compute @workgroup_size(256) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;var x=d[i];for(var j:u32=0u;j<1024u;j++){x=(x*1664525u+1013904223u)^(x>>13u);}d[i]=x;}';
+try{const N=65536,b=dev.createBuffer({size:N*4,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST}),v=new Uint32Array(N);for(let i=0;i<N;i++)v[i]=i*2654435761>>>0;dev.queue.writeBuffer(b,0,v);const m=dev.createShaderModule({code:shader}),p=dev.createComputePipeline({layout:'auto',compute:{module:m,entryPoint:'main'}}),g=dev.createBindGroup({layout:p.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:b}}]}),t=performance.now();while(!stop&&performance.now()-t<6000){const e=dev.createCommandEncoder(),q=e.beginComputePass();q.setPipeline(p);q.setBindGroup(0,g);q.dispatchWorkgroups(N/256);q.end();dev.queue.submit([e.finish()]);await dev.queue.onSubmittedWorkDone();rounds++;$('progress').style.width=Math.min(100,(performance.now()-t)/60)+'%';$('progressText').textContent='已完成 '+rounds+' 轮合成计算'}const sec=(performance.now()-t)/1000;$('rate').textContent=(rounds*N*1024/sec/1e9).toFixed(2);log('合成基准结束：'+rounds+' 轮，'+sec.toFixed(2)+' 秒；该数值不是私钥搜索速度');b.destroy()}catch(e){log('基准测试失败：'+e.message)}$('run').disabled=false;$('stop').disabled=true};
+let start=Date.now();setInterval(()=>{$('elapsed').textContent=new Date(Date.now()-start).toISOString().slice(14,19)},1000);detect();
+</script></body></html>
